@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your Website Design — Free Wheels Cycle & eToys</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1EC;
+    --card: #FFFFFF;
+    --text: #1A1A2E;
+    --dim: #7A7A8E;
+    --accent-a: #FF6B6B;
+    --accent-b: #00E5FF;
+    --green: #25D366;
+    --shadow: rgba(0,0,0,0.06);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== INTRO ===== */
+  .intro {
+    text-align: center;
+    padding: 60px 24px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s ease-out;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .intro .badge {
+    display: inline-block;
+    background: var(--text);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+  }
+  .intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .intro h1 .highlight-a {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .intro h1 .highlight-b {
+    background: linear-gradient(135deg, #00C9FF, #00E5FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .intro p {
+    font-size: 1.1rem;
+    color: var(--dim);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ===== COMPARISON GRID ===== */
+  .comparison {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    animation: fadeUp 0.8s ease-out 0.2s both;
+  }
+
+  .option {
+    background: var(--card);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px var(--shadow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    border: 3px solid transparent;
+  }
+  .option:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  .option.selected {
+    border-color: var(--green);
+    box-shadow: 0 20px 60px rgba(37,211,102,0.15);
+  }
+  .option.selected .select-btn {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+  .option.selected .select-btn::after {
+    content: ' ✓';
+  }
+  .option.selected .check-circle {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* check circle */
+  .check-circle {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    z-index: 10;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+  }
+
+  /* preview area */
+  .preview {
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* OPTION A — Warm & Playful */
+  .preview-a {
+    background: #FFF9F0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .preview-a .mock-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .preview-a .mock-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #FF6B6B;
+  }
+  .preview-a .mock-logo span {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #FFD93D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+  .preview-a .mock-links {
+    display: flex;
+    gap: 12px;
+  }
+  .preview-a .mock-links span {
+    width: 40px; height: 6px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 3px;
+  }
+  .preview-a .mock-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    align-items: center;
+  }
+  .preview-a .mock-hero-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: #2D2D2D;
+  }
+  .preview-a .mock-hero-text h3 em {
+    font-style: normal;
+    color: #FF6B6B;
+  }
+  .preview-a .mock-hero-text p {
+    font-size: 0.65rem;
+    color: #999;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .preview-a .mock-wa-btn {
+    background: #25D366;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    display: inline-block;
+  }
+  .preview-a .mock-card {
+    background: white;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    transform: rotate(2deg);
+  }
+  .preview-a .mock-card-img {
+    height: 100px;
+    background: linear-gradient(135deg, #6EC6FF, #B388FF);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+  .preview-a .mock-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .preview-a .mock-card-row .pr { color: #4CAF50; }
+  .preview-a .mock-cats {
+    display: flex;
+    gap: 8px;
+  }
+  .preview-a .mock-cats span {
+    background: white;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* OPTION B — Dark & Electric */
+  .preview-b {
+    background: #0A0E1A;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .preview-b::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background:
+      radial-gradient(ellipse 300px 200px at 20% 20%, rgba(0,229,255,0.08), transparent),
+      radial-gradient(ellipse 200px 200px at 80% 70%, rgba(118,255,3,0.05), transparent);
+    pointer-events: none;
+  }
+  .preview-b .mock-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .preview-b .mock-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .preview-b .mock-logo .logo-t {
+    background: linear-gradient(135deg, #00E5FF, #76FF03);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .preview-b .mock-logo span.ic {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #00E5FF, #76FF03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+  }
+  .preview-b .mock-links {
+    display: flex;
+    gap: 10px;
+  }
+  .preview-b .mock-links span {
+    width: 36px; height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+  }
+  .preview-b .mock-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .preview-b .mock-hero-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: #E8ECF4;
+  }
+  .preview-b .mock-hero-text h3 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #00E5FF, #76FF03);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .preview-b .mock-hero-text p {
+    font-size: 0.62rem;
+    color: #8892A8;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .preview-b .mock-wa-btn {
+    background: #25D366;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    display: inline-block;
+  }
+  .preview-b .mock-card {
+    background: #111827;
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid rgba(0,229,255,0.12);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .preview-b .mock-card-img {
+    height: 100px;
+    background: linear-gradient(135deg, #0D1B2A, #1B2838);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+  .preview-b .mock-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #E8ECF4;
+  }
+  .preview-b .mock-card-row .pr {
+    background: linear-gradient(135deg, #00E5FF, #76FF03);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .preview-b .mock-stats {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .preview-b .mock-stats span {
+    font-size: 0.6rem;
+    color: #8892A8;
+  }
+  .preview-b .mock-stats span strong {
+    display: block;
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #00E5FF, #76FF03);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* option info */
+  .option-info {
+    padding: 28px 28px 20px;
+  }
+  .option-info .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .option-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .option-style {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 8px;
+  }
+  .style-a { background: #FFF0E6; color: #FF6B6B; }
+  .style-b { background: #0A0E1A; color: #00E5FF; }
+
+  .option-desc {
+    font-size: 0.92rem;
+    color: var(--dim);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .feature-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--dim);
+  }
+
+  .select-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: 2px solid var(--text);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+  }
+  .select-btn:hover {
+    background: var(--text);
+    color: white;
+  }
+
+  /* ===== SELECTED STATE MESSAGE ===== */
+  .confirm-bar {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    z-index: 100;
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 18px 24px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 -8px 40px rgba(37,211,102,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .confirm-bar.show { transform: translateY(0); }
+  .confirm-bar a {
+    background: white;
+    color: var(--green);
+    padding: 10px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .confirm-bar a:hover { transform: scale(1.05); }
+
+  /* ===== VS DIVIDER ===== */
+  .vs-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--text);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  .comparison-wrapper {
+    position: relative;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 840px) {
+    .comparison { grid-template-columns: 1fr; max-width: 500px; }
+    .vs-badge { display: none; }
+    .intro h1 { font-size: 2.2rem; }
+    .preview { height: 320px; }
+    .preview-a .mock-hero-text h3,
+    .preview-b .mock-hero-text h3 { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="badge">Free Wheels Cycle & eToys Store</div>
+  <h1>Pick Your <span class="highlight-a">Website</span> <span class="highlight-b">Style</span></h1>
+  <p>We've designed two directions for your website. Tap the one you like — we'll build it out for you!</p>
+</div>
+
+<!-- COMPARISON -->
+<div class="comparison-wrapper">
+  <div class="comparison">
+    <!-- OPTION A -->
+    <div class="option" id="optionA" onclick="selectOption('A')">
+      <div class="check-circle" id="checkA">✓</div>
+      <div class="preview preview-a">
+        <div class="mock-nav">
+          <div class="mock-logo"><span>🚲</span> Free Wheels</div>
+          <div class="mock-links"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mock-hero">
+          <div class="mock-hero-text">
+            <h3>Quality <em>Cycles</em> for Happy Kids 🎉</h3>
+            <p>Browse our collection of kids cycles, electric toys, and ride-on vehicles — delivered across Lahore!</p>
+            <div class="mock-wa-btn">💬 Order on WhatsApp</div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-img">🚲</div>
+            <div class="mock-card-row">
+              <span>BMX Kids Cycle</span>
+              <span class="pr">Rs. 12,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-cats">
+          <span>🚲 Cycles</span>
+          <span>🏍️ E-Bikes</span>
+          <span>🚗 Cars</span>
+          <span>🧸 Toys</span>
+        </div>
+      </div>
+      <div class="option-info">
+        <div class="label-row">
+          <div class="option-label">Warm & Playful</div>
+          <div class="option-style style-a">Light Theme</div>
+        </div>
+        <p class="option-desc">Bright, friendly, and family-oriented. Warm colors and rounded shapes make parents feel welcome and kids excited. Perfect for building trust with families.</p>
+        <div class="features">
+          <span class="feature-tag">☀️ Light & Bright</span>
+          <span class="feature-tag">🎨 Colorful</span>
+          <span class="feature-tag">👨‍👩‍👧 Family-Friendly</span>
+          <span class="feature-tag">🧸 Toy Store Vibe</span>
+        </div>
+        <button class="select-btn" id="btnA">I Like This One</button>
+      </div>
+    </div>
+
+    <!-- OPTION B -->
+    <div class="option" id="optionB" onclick="selectOption('B')">
+      <div class="check-circle" id="checkB">✓</div>
+      <div class="preview preview-b">
+        <div class="mock-nav">
+          <div class="mock-logo"><span class="ic">🚲</span> <span class="logo-t">Free Wheels</span></div>
+          <div class="mock-links"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mock-hero">
+          <div class="mock-hero-text">
+            <h3><em>Ride. Play.</em><br>Repeat.</h3>
+            <p>Lahore's one-stop shop for kids' cycles, electric bikes, and the coolest ride-on toys.</p>
+            <div class="mock-wa-btn">💬 Order on WhatsApp</div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-img">🏍️</div>
+            <div class="mock-card-row">
+              <span>Electric Bike 12V</span>
+              <span class="pr">Rs. 18,500</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-stats">
+          <span><strong>500+</strong>Happy Customers</span>
+          <span><strong>200+</strong>Products</span>
+          <span><strong>⭐ 4.9</strong>Rating</span>
+          <span><strong>24hr</strong>Delivery</span>
+        </div>
+      </div>
+      <div class="option-info">
+        <div class="label-row">
+          <div class="option-label">Dark & Electric</div>
+          <div class="option-style style-b">Dark Theme</div>
+        </div>
+        <p class="option-desc">Bold, modern, and premium-feeling. Neon accents on dark backgrounds make products pop and give a sporty, high-tech vibe. Stands out from every competitor.</p>
+        <div class="features">
+          <span class="feature-tag">🌙 Dark Mode</span>
+          <span class="feature-tag">⚡ Electric Vibes</span>
+          <span class="feature-tag">🏍️ Sporty & Cool</span>
+          <span class="feature-tag">🔥 Premium Feel</span>
+        </div>
+        <button class="select-btn" id="btnB">I Like This One</button>
+      </div>
+    </div>
+
+    <div class="vs-badge">VS</div>
+  </div>
+</div>
+
+<!-- CONFIRM BAR -->
+<div class="confirm-bar" id="confirmBar">
+  <span id="confirmText">You picked: Warm & Playful ☀️</span>
+  <a href="https://wa.me/923001234567?text=Hi%20I%20picked%20the%20website%20design%20and%20I%27m%20ready%20to%20get%20started!" id="confirmLink">Let's Build It →</a>
+</div>
+
+<script>
+  let selected = null;
+
+  function selectOption(choice) {
+    selected = choice;
+    const optA = document.getElementById('optionA');
+    const optB = document.getElementById('optionB');
+    const bar = document.getElementById('confirmBar');
+    const txt = document.getElementById('confirmText');
+    const link = document.getElementById('confirmLink');
+
+    optA.classList.toggle('selected', choice === 'A');
+    optB.classList.toggle('selected', choice === 'B');
+
+    if (choice === 'A') {
+      txt.textContent = 'You picked: Warm & Playful ☀️';
+      link.href = 'https://wa.me/923001234567?text=Hi%20I%20picked%20the%20Warm%20%26%20Playful%20design.%20Let%27s%20build%20it!';
+    } else {
+      txt.textContent = 'You picked: Dark & Electric ⚡';
+      link.href = 'https://wa.me/923001234567?text=Hi%20I%20picked%20the%20Dark%20%26%20Electric%20design.%20Let%27s%20build%20it!';
+    }
+
+    bar.classList.add('show');
+  }
+</script>
+
+</body>
+</html>
